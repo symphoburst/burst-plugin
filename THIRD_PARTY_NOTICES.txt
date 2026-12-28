@@ -1,0 +1,45 @@
+PROJECT BURST - plugin module (plugin-90): third-party software
+================================================================
+
+Our own code in this module (plugin\SgxdOffline.dll, builder\) is under the MIT licence: LICENSE.txt.
+
+This module also holds, unchanged:
+
+  BepInEx 6.0.0-pre.2 (IL2CPP, win-x64), BepInEx\core\ and dotnet\, from the official release asset
+  BepInEx-IL2CPP-win-x64-6.0.0-pre.2.zip (https://github.com/BepInEx/BepInEx/releases), and the loader
+  winhttp.dll (UnityDoorstop) from the same zip, which the launcher puts next to the game.
+
+  component                     files                                  licence          text in licences\
+  BepInEx 6.0.0-pre.2           BepInEx.*.dll                          LGPL-2.1         BepInEx-LICENSE.txt
+  UnityDoorstop 4.3.0           loader\winhttp.dll                     LGPL-2.1         UnityDoorstop-LICENSE.txt
+  Il2CppInterop 1.4.6           Il2CppInterop.*.dll                    LGPL-3.0         Il2CppInterop-COPYING.LESSER-LGPL-3.0.txt
+                                                                       (with GPL-3.0)   Il2CppInterop-LICENSE-GPL-3.0.txt
+  HarmonyX 2.10.2               0Harmony.dll                           MIT              HarmonyX-LICENSE.txt
+  MonoMod 22.05.01.01           MonoMod.*.dll                          MIT              MonoMod-LICENSE.txt
+  Mono.Cecil 0.11.4             Mono.Cecil*.dll                        MIT              Mono.Cecil-LICENSE.txt
+  AsmResolver 5.5.0             AsmResolver*.dll                       MIT              AsmResolver-LICENSE.txt
+  Cpp2IL 2022.1.0               Cpp2IL.Core.dll, LibCpp2IL.dll,        MIT              Cpp2IL-LICENSE.txt
+                                WasmDisassembler.dll, StableNameDotNet.dll (all in the Cpp2IL repository)
+  Disarm 2022.1.0               Disarm.dll                             MIT              Disarm-LICENSE.txt
+  Iced 1.21.0                   Iced.dll                               MIT              Iced-LICENSE.txt
+  AssetRipper.CIL 1.0.0         AssetRipper.CIL.dll                    MIT              AssetRipper.CIL-LICENSE.txt
+  AssetRipper.Primitives 3.1.3  AssetRipper.Primitives.dll             MIT              AssetRipper.Primitives-LICENSE.txt
+  Capstone.NET 2.3.1            Gee.External.Capstone.dll              MIT              Capstone.NET-LICENSE.txt
+  Capstone                      (the engine Capstone.NET binds)        BSD-3-Clause     Capstone-LICENSE.txt
+  SemanticVersioning 2.0.2      SemanticVersioning.dll                 MIT              SemanticVersioning-LICENSE.txt
+  Dobby                         dobby.dll                              Apache-2.0       Dobby-LICENSE-Apache-2.0.txt
+  .NET 6 runtime 6.0.7          dotnet\                                MIT (+ notices)  dotnet-LICENSE.txt,
+                                                                                        dotnet-ThirdPartyNotices.txt
+
+Each text is the project's own licence file from its official repository: at the release tag of the shipped
+version (BepInEx v6.0.0-pre.2, UnityDoorstop v4.3.0, HarmonyX v2.10.2, MonoMod v22.05.01.01, Cecil 0.11.4,
+AsmResolver v5.5.0, Iced v1.21.0, SemanticVersioning 2.0.2, Capstone 4.0.2, dotnet/runtime v6.0.7); Il2CppInterop
+at v1.4.5, the release before the shipped CI build 1.4.6-ci.426; Cpp2IL, Disarm, AssetRipper.CIL,
+AssetRipper.Primitives, Capstone.NET and Dobby from their main branch (no tag for the shipped build). Fetched
+2026-12-19.
+
+Source code: each project's repository on GitHub (BepInEx/BepInEx, NeighTools/UnityDoorstop, BepInEx/Il2CppInterop,
+BepInEx/HarmonyX, MonoMod/MonoMod, jbevain/cecil, Washi1337/AsmResolver, SamboyCoding/Cpp2IL, SamboyCoding/Disarm,
+icedland/iced, AssetRipper/AssetRipper.CIL, AssetRipper/AssetRipper.Primitives, 9ee1/Capstone.NET,
+capstone-engine/capstone, adamreeve/semver.net, jmpews/Dobby, dotnet/runtime). The LGPL libraries are kept as
+separate, unchanged files: they can be replaced with modified versions.
