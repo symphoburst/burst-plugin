@@ -1,6 +1,6 @@
 {
  "id": "plugin-90",
- "version": "9.0.0-homebrew.10",
+ "version": "9.0.0-homebrew.11",
  "title": "BURST: plugin, BepInEx and the English builder",
  "requires": {
   "client": "DMM 8.4.0 (original; only winhttp.dll is added next to the exe)",
@@ -20,12 +20,13 @@
   "save-data": [
    "0.4.6-burst",
    "0.4.7-burst",
-   "0.4.8-burst"
+   "0.4.8-burst",
+   "0.4.9-burst"
   ]
  },
  "source": {
   "native-port": {
-   "commit": "71f36da225d7",
+   "commit": "fb61c7f9c0be",
    "branch": "homebrew-9.0-en"
   }
  },
@@ -69,7 +70,7 @@
   "LICENSE.txt": "4e601b4b881e6e028f408379159992ae651591d72821c4a75a6a44d693a13cba",
   "THIRD_PARTY_NOTICES.txt": "6045bc9864a7c023f5267e792c5b080c179fa393819b954c8396f47e2af75712",
   "builder/scripts/build_lang.py": "f91b4d718ac853e2df8ea90fcadd1e568e6ed363162745d50d649cbb0bbd6426",
-  "builder/scripts/build_story.py": "cc186b8aca9a17949d7180c923f1393638df336154d06e5a936191e04744bd7b",
+  "builder/scripts/build_story.py": "880cc487e955c8140a5dbbdc6df7a136b2991cc5688ae41bf2a906732d94ee25",
   "builder/scripts/il2cpp_x64.py": "0dee1cc932213bca8179585f74a7d63e85947e4338ba31ea0ff624e2ead22e5a",
   "builder/scripts/lang_release.py": "a022132eedb64eb9ab3687a0ed4c85d51208ae782b317301be6028de8a934d0a",
   "builder/scripts/langpack.py": "541ef550304a187e3ec4b83fe15264a9a5a68db39df9093e85b11f49053e964e",
@@ -287,6 +288,6 @@
   "licences/dotnet-LICENSE.txt": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
   "licences/dotnet-ThirdPartyNotices.txt": "55ff71c32f96483c2f4e061eb78ee9bf3d8d562d00143c67b361bb4ce989fe44",
   "loader/winhttp.dll": "d3b62f4c9c3e2196ef82603c52d6b98c043a0d6c125c081fd33d7ca3798b41b8",
-  "plugin/SgxdOffline.dll": "9872cfafdceab73c056c51e89ba8fab0d6d5d74b12818889c4c8b1f6ecd9c9d2"
+  "plugin/SgxdOffline.dll": "8b8ff54077359a1e8fb78faaa37b4f25eb11d529868ec79220e007d205c8197e"
  }
 }

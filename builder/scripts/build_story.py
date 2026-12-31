@@ -462,10 +462,38 @@ CREDITS_GAP = 4
 TEXTS_OUT = OUT_ROOT / "texts"
 
 
+def build_battle_dialogue():
+    ""
+    source = Path(langpack.ROOT) / "texts/battle_dialogue.tsv"
+    target = TEXTS_OUT / source.name
+    if not source.exists():
+        target.unlink(missing_ok=True)
+        return []
+    lines = source.read_text(encoding="utf-8").splitlines()
+    known = {row.split("\t")[0] for row in (STORY / "sources.tsv").read_text(encoding="utf-8").splitlines()[1:]}
+    sources = []
+    seen = set()
+    for number, row in enumerate(lines[1:], 2):
+        scenes, index, digest, speaker, text, sid, reference = row.split("\t")
+        if sid not in known or not reference or not text.strip() or len(digest) != 64:
+            sys.exit(f"{source}:{number}: invalid battle dialogue or source")
+        for scene in scenes.split(","):
+            key = scene, int(index)
+            if key in seen:
+                sys.exit(f"{source}:{number}: duplicate battle dialogue {key}")
+            seen.add(key)
+        sources.append(sid)
+    TEXTS_OUT.mkdir(parents=True, exist_ok=True)
+
+    target.write_text("\n".join(lines).replace("’", "'") + "\n", encoding="utf-8", newline="\n")
+    return sources
+
+
 def build_credits():
     ""
 
     used = collections.Counter(langpack.owners().values())
+    used.update(build_battle_dialogue())
     lines = []
     for ln in (STORY / "sources.tsv").read_text(encoding="utf-8").splitlines()[1:]:
         sid, _prio, _type, _state, credit = ln.split("\t")[:5]
