@@ -1,6 +1,6 @@
 {
  "id": "plugin-90",
- "version": "9.0.0-homebrew.9",
+ "version": "9.0.0-homebrew.10",
  "title": "BURST: plugin, BepInEx and the English builder",
  "requires": {
   "client": "DMM 8.4.0 (original; only winhttp.dll is added next to the exe)",
@@ -25,7 +25,7 @@
  },
  "source": {
   "native-port": {
-   "commit": "901e79dfa71a",
+   "commit": "71f36da225d7",
    "branch": "homebrew-9.0-en"
   }
  },
@@ -287,6 +287,6 @@
   "licences/dotnet-LICENSE.txt": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
   "licences/dotnet-ThirdPartyNotices.txt": "55ff71c32f96483c2f4e061eb78ee9bf3d8d562d00143c67b361bb4ce989fe44",
   "loader/winhttp.dll": "d3b62f4c9c3e2196ef82603c52d6b98c043a0d6c125c081fd33d7ca3798b41b8",
-  "plugin/SgxdOffline.dll": "84e9afda7bf23f4ea3b36af7440e55f8e2c38564ff9ec9ab70cb98e4a3ee361c"
+  "plugin/SgxdOffline.dll": "9872cfafdceab73c056c51e89ba8fab0d6d5d74b12818889c4c8b1f6ecd9c9d2"
  }
 }
