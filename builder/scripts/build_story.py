@@ -338,56 +338,10 @@ def en_only_changes(raw, label_names, credit=None):
             c[ci_arg1] = label_names[c[ci_arg1]]
             names += 1
             ln = "\t".join(c)
-        if c[0] == "" and len(c) > ci_en and c[ci_en]:
-            pages = message_pages(c[ci_en])
-            if len(pages) > 1:
-                ci_voice = head.index("Voice")
-                for k, page in enumerate(pages):
-                    d = list(c)
-                    d[ci_en] = page
-                    if k:
-                        d[ci_arg1 + 1:ci_arg1 + 6] = [""] * 5
-                        d[ci_voice] = ""
-                        d[ci_text] = page
-                    out.append("\t".join(d))
-                continue
+
+
         out.append(ln)
     return nl.join(out).encode("utf-8"), cards, names
-
-
-
-
-
-MSG_WIDTH = 70
-MSG_LINES = 3
-
-
-def message_pages(text):
-    ""
-
-    BR = "\\n"
-    lines = []
-    for part in text.split(BR):
-        lines += wrap(part.strip(), MSG_WIDTH) if part.strip() else [""]
-    if len(lines) <= MSG_LINES:
-        return [text]
-
-    pages, cur, used = [], [], 0
-    for part in (p.strip() for p in text.split(BR)):
-        n = len(wrap(part, MSG_WIDTH)) if part else 1
-        if n > MSG_LINES:
-            if cur:
-                pages.append(BR.join(cur)); cur, used = [], 0
-            words = wrap(part, MSG_WIDTH)
-            for i in range(0, len(words), MSG_LINES):
-                pages.append(" ".join(words[i:i + MSG_LINES]))
-            continue
-        if used + n > MSG_LINES:
-            pages.append(BR.join(cur)); cur, used = [], 0
-        cur.append(part); used += n
-    if cur:
-        pages.append(BR.join(cur))
-    return pages
 
 
 def build_characters():
@@ -532,6 +486,19 @@ def build_popups():
     print(f"popups: {n} text files")
 
 
+def write_scenario(dst, raw, label_names, credit):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    alternate = dst.with_name(dst.name + ".no-credit")
+    if credit:
+        plain, _, _ = en_only_changes(raw, label_names)
+        alternate.write_bytes(utage_file.encode_tsv(plain))
+    else:
+        alternate.unlink(missing_ok=True)
+    translated, cards, renamed = en_only_changes(raw, label_names, credit)
+    dst.write_bytes(utage_file.encode_tsv(translated))
+    return cards, renamed
+
+
 def main(argv):
     if "--clean" in argv and OUT.exists():
         shutil.rmtree(OUT)
@@ -565,11 +532,9 @@ def main(argv):
                 continue
         raw = text.encode("utf-8")
         dst = OUT / folder / "Scenario" / f"{script}.tsv.utage"
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        raw, n, m = en_only_changes(raw, label_names, credits.get((folder, script)))
+        n, m = write_scenario(dst, raw, label_names, credits.get((folder, script)))
         cards += n
         renamed += m
-        dst.write_bytes(utage_file.encode_tsv(raw))
         built += 1
 
 
@@ -584,10 +549,8 @@ def main(argv):
             print(f"{folder}/{script}: no original for the scene credit, skipped")
             failed += 1
             continue
-        raw, _n, _m = en_only_changes(utage_file.decode_tsv(orig.read_bytes()), label_names, credit)
         dst = OUT / folder / "Scenario" / f"{script}.tsv.utage"
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_bytes(utage_file.encode_tsv(raw))
+        write_scenario(dst, utage_file.decode_tsv(orig.read_bytes()), label_names, credit)
         built += 1
     print(f"story: {built} scripts built into {OUT} ({cards} title/caption cards, {renamed} speaker labels, "
           f"{len(credits)} scene credits), {failed} not built"
